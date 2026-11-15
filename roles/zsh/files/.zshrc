@@ -38,13 +38,14 @@ zinit ice wait"1" lucid; zinit snippet OMZL::theme-and-appearance.zsh
 zinit ice wait"1" lucid; zinit snippet OMZP::colored-man-pages
 zinit ice wait"1" lucid; zinit snippet OMZP::git
 zinit ice wait"1" lucid; zinit snippet OMZP::git-extras
-zinit ice wait"1" lucid; zinit snippet OMZP::pip
-zinit ice wait"1" lucid; zinit snippet OMZP::pylint
-zinit ice wait"1" lucid; zinit snippet OMZP::python
-zinit ice wait"1" lucid; zinit snippet OMZP::rust
-zinit ice wait"1" lucid; zinit snippet OMZP::sudo
+zinit ice wait"2" lucid; zinit snippet OMZP::pip
+zinit ice wait"2" lucid; zinit snippet OMZP::pylint
+zinit ice wait"2" lucid; zinit snippet OMZP::python
+zinit ice wait"2" lucid; zinit snippet OMZP::uv-env
+zinit ice wait"2" lucid; zinit snippet OMZP::rust
+zinit ice wait"2" lucid; zinit snippet OMZP::sudo
 zinit ice wait"1" lucid; zinit snippet OMZP::safe-paste  # prevents running malicious pasted code
-zinit ice wait"1" lucid; zinit snippet OMZP::extract     # extract shell function for easy archive extraction
+zinit ice wait"2" lucid; zinit snippet OMZP::extract     # extract shell function for easy archive extraction
 
 # 📎 --- Clipboard Utilities ---
 zinit ice wait"2" lucid; zinit snippet OMZL::clipboard.zsh  # Provides 'clipcopy' and 'clippaste'
@@ -93,3 +94,8 @@ export PIPENV_VENV_IN_PROJECT=1
 # 🔎 Tools & Utilities
 source <(fzf --zsh)
 eval "$(zoxide init zsh)"
+
+# 🔧 Final Cleanup
+typeset -U path    # Remove duplicate PATH entries
+zinit cdreplay -q  # Replay compdef (after all plugins)
+
