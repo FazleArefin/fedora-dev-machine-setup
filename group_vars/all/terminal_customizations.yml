@@ -4,14 +4,6 @@ terminal_customizations_nerd_fonts:
   version: v3.5.1  # TODO (maintainer review): bump to latest tag: https://github.com/ryanoasis/nerd-fonts/tags
   base_url: "https://github.com/ryanoasis/nerd-fonts/raw/{{ terminal_customizations_nerd_fonts.version }}/patched-fonts"
   downloads:
-    - path: "CascadiaCode/CaskaydiaCoveNerdFontMono-BoldItalic.ttf"
-      sha256: 4652b0cf7c7fdd8b8200d9bf54847c31c560652fc95af46ede697fe65e79a629
-    - path: "CascadiaCode/CaskaydiaCoveNerdFontMono-Bold.ttf"
-      sha256: fadc873712c25c12f1135709a6675f3a929bd624ddb77aecec3adb8db070592c
-    - path: "CascadiaCode/CaskaydiaCoveNerdFontMono-Italic.ttf"
-      sha256: 6d7a0d3eaa4d1c54597f04a560ed516e3cbdbc3e02afa63390eb146875d9979e
-    - path: "CascadiaCode/CaskaydiaCoveNerdFontMono-Regular.ttf"
-      sha256: 4e1e371b188bca589ec1ee7df494ca7bbb187c1c38228c059e5705f4029a9dc0
     - path: "CascadiaCode/CaskaydiaCoveNerdFont-BoldItalic.ttf"
       sha256: 79b103e4b2e4d858e658420cc9bb626d704fc268c31857768c10a65c74923a97
     - path: "CascadiaCode/CaskaydiaCoveNerdFont-Bold.ttf"
