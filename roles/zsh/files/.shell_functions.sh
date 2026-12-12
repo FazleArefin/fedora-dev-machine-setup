@@ -4,13 +4,29 @@
 [[ $- != *i* ]] && return
 
 function update_fedora {
-    echo "Updating Fedora system..."
-    /usr/bin/sudo dnf -y upgrade --refresh
-    /usr/bin/sudo dnf distro-sync -y
-    /usr/bin/sudo dnf autoremove -y
-    /usr/bin/sudo dnf clean all
-    /usr/bin/sudo flatpak update -y
-    echo "Update complete!"
+    local failed=0
+    local sudo=/usr/bin/sudo
+
+    printf '🔄 Updating Fedora system...\n'
+
+    $sudo dnf upgrade --refresh -y &&
+    $sudo dnf distro-sync -y &&
+    $sudo dnf autoremove -y &&
+    $sudo dnf clean all || failed=1
+
+    $sudo flatpak update -y || failed=1
+
+    if (( failed )); then
+        printf '\n\033[0;31m❌ Update failed, see errors above.\033[0m\n' >&2
+        return 1
+    fi
+
+    printf '\n✅ Update complete!\n'
+
+    # dnf5: exit 1 = reboot recommended, 0 = none
+    if ! $sudo dnf needs-restarting >/dev/null 2>&1; then
+        printf '\n\033[0;31m[!] A reboot is required to finish updates.\033[0m\n'
+    fi
 }
 
 # a locked-down firefox instance running inside a sandbox
