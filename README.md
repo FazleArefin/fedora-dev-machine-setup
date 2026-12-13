@@ -10,8 +10,10 @@ The playbooks have been tested on:
 
 ---
 
+## What gets installed and configured?
+
 <details>
-<summary>## What gets installed and configured?</summary>
+<summary>Show details</summary>
 
 Summary of packages that get installed and configured based on roles:
 
