@@ -10,7 +10,8 @@ The playbooks have been tested on:
 
 ---
 
-## What gets installed and configured?
+<details>
+<summary>## What gets installed and configured?</summary>
 
 Summary of packages that get installed and configured based on roles:
 
@@ -89,6 +90,8 @@ Summary of packages that get installed and configured based on roles:
   - Install Neovim packages
   - Install [LazyVim](https://www.lazyvim.org) Neovim distribution
     - Open `nvim` from terminal; plugins will install automatically on first launch
+
+</details>
 
 ---
 
